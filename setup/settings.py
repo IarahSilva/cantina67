@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -119,3 +120,22 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+# URL para acessar os arquivos no navegador
+MEDIA_URL = '/media/'
+
+# Caminho físico na pasta do seu projeto
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static'),
+]
+
+# Adicione ao final do arquivo setup/settings.py
+LOGIN_URL = '/accounts/login/' 
+
+# Onde o usuário cai após fazer login
+LOGIN_REDIRECT_URL = 'home'
+
+# Onde o usuário cai após fazer logoff
+LOGOUT_REDIRECT_URL = 'home'
